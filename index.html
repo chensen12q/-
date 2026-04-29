@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friend Analysis System</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff99;
+    font-family: monospace;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+.button {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    padding: 15px;
+    border: 1px solid #00ff99;
+    background: transparent;
+    color: #00ff99;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+.button:active {
+    background: #00ff99;
+    color: black;
+}
+
+.output {
+    margin-top: 20px;
+    text-align: left;
+    white-space: pre-line;
+    font-size: 14px;
+    min-height: 200px;
+}
+
+.hidden-btn {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px dashed #00ff99;
+    background: transparent;
+    color: #00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>[ Friend Analysis System v2.0 ]</h1>
+
+    <button class="button" onclick="analyze('hbw')">郝博文</button>
+    <button class="button" onclick="analyze('lhs')">李鸿硕</button>
+    <button class="button" onclick="analyze('cs')">陈森</button>
+
+    <div class="output" id="output"></div>
+
+    <button class="hidden-btn" onclick="showSecret()">查看隐藏档案</button>
+</div>
+
+<script>
+const output = document.getElementById("output");
+let clickCount = { hbw:0, lhs:0, cs:0 };
+
+function typeWriter(text, speed = 20) {
+    return new Promise(resolve => {
+        let i = 0;
+        function typing() {
+            if (i < text.length) {
+                output.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            } else {
+                output.innerHTML += "\n";
+                resolve();
+            }
+        }
+        typing();
+    });
+}
+
+async function printLines(lines) {
+    for (let line of lines) {
+        await typeWriter(line);
+    }
+}
+
+function randomGlitch() {
+    return Math.random() < 0.15;
+}
+
+async function analyze(person) {
+    output.innerHTML = "";
+
+    clickCount[person]++;
+
+    await printLines([
+        "> Connecting...",
+        "> Accessing database...",
+        "> Analyzing target..."
+    ]);
+
+    if (randomGlitch()) {
+        await printLines([
+            "⚠️ 系统异常...",
+            "数据错乱中...",
+            "检测到不明生物..."
+        ]);
+        return;
+    }
+
+    let result = [];
+
+    if (person === 'hbw') {
+        result = [
+            "> Target: 郝博文",
+            "🧠 智商评估：正常但不稳定",
+            "🎮 游戏素质：极度暴躁",
+            "📚 蛊真人沉迷度：∞",
+            "💬 嘴臭指数：98%",
+            "⚠️ 危险等级：队友克星"
+        ];
+
+        if (clickCount.hbw >= 3) {
+            result.push("🧨 隐藏评价：越菜越爱喷（已锁定）");
+        }
+    }
+
+    if (person === 'lhs') {
+        result = [
+            "> Target: 李鸿硕",
+            "🧠 智商评估：系统怀疑为负数",
+            "😎 装逼指数：MAX",
+            "✨ 颜值：确实有点东西",
+            "📉 理性思考能力：未检测到",
+            "⚠️ 危险等级：自信过剩"
+        ];
+
+        if (clickCount.lhs >= 3) {
+            result.push("🧨 隐藏评价：装久了自己都信了");
+        }
+    }
+
+    if (person === 'cs') {
+        result = [
+            "> Target: 陈森",
+            "🧠 智商评估：系统溢出",
+            "😎 颜值：无法测量（过高）",
+            "🎮 游戏能力：职业级",
+            "💖 性格：完美",
+            "🌟 综合评价：人类巅峰"
+        ];
+
+        if (clickCount.cs >= 3) {
+            result.push("🧨 隐藏评价：确实没啥黑点（系统无语）");
+        }
+    }
+
+    await printLines(result);
+}
+
+async function showSecret() {
+    await printLines([
+        "🔒 解锁隐藏档案...",
+        "……",
+        "……",
+        "隐藏记录：",
+        "- 郝博文：喷人时手速提升300%",
+        "- 李鸿硕：每天镜子使用时间2小时+",
+        "- 陈森：系统尝试降低评分但失败"
+    ]);
+}
+</script>
+
+</body>
+</html>
